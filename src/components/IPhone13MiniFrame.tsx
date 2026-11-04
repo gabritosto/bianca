@@ -112,15 +112,23 @@ export const IPhone13MiniFrame: React.FC<IPhone13MiniFrameProps> = ({
 
         {/* iPhone 13 mini Outer Bezel Chassis */}
         <div className="w-[399px] h-[836px] bg-white border-[3px] border-black rounded-[52px] shadow-[10px_10px_0px_0px_#000000] p-[10px] flex items-center justify-center relative">
-          {/* Inner Screen Viewport: Exactly 375 x 812 pt */}
-          <div className="w-[375px] h-[812px] bg-white border-2 border-black rounded-[42px] overflow-hidden relative flex flex-col justify-between select-none">
+          {/* Inner Screen Viewport: Exactly 375 x 812 pt with dynamic background */}
+          <div
+            className={`w-[375px] h-[812px] border-2 border-black rounded-[42px] overflow-hidden relative flex flex-col justify-between select-none transition-colors duration-300 ${
+              currentPage === 1 ? 'bg-red-600' : 'bg-white'
+            }`}
+          >
             {/* Optional Wireframe Grid Pattern Inside Device */}
             {showGridOverlay && (
-              <div className="absolute inset-0 bg-wireframe-grid pointer-events-none z-10 opacity-70" />
+              <div
+                className={`absolute inset-0 pointer-events-none z-10 ${
+                  currentPage === 1 ? 'bg-wireframe-grid opacity-35 invert' : 'bg-wireframe-grid opacity-70'
+                }`}
+              />
             )}
 
             {/* iPhone 13 mini Notch (20% narrower than older notch) */}
-            <div className="absolute top-0 left-1/2 -translate-x-1/2 w-[124px] h-[28px] bg-white border-b-2 border-x-2 border-black rounded-b-[16px] z-30 flex items-center justify-center gap-3 px-3 shadow-[0px_1px_0px_0px_#000000]">
+            <div className="absolute top-0 left-1/2 -translate-x-1/2 w-[124px] h-[28px] bg-white border-b-2 border-x-2 border-black rounded-b-[16px] z-30 flex items-center justify-center gap-3 px-3 shadow-[0px_1px_0px_0px_#000000] pointer-events-none">
               {/* Speaker Earpiece Grill */}
               <div className="w-10 h-1 border border-black bg-neutral-200 rounded-full" />
               {/* Front Camera Lens */}
@@ -129,22 +137,42 @@ export const IPhone13MiniFrame: React.FC<IPhone13MiniFrameProps> = ({
               </div>
             </div>
 
-            {/* Wireframe Status Bar */}
-            <div className="w-full h-11 px-7 pt-2 flex items-center justify-between text-black font-mono text-[11px] font-bold z-20">
+            {/* Wireframe Status Bar - adapts text and icons for contrast */}
+            <div
+              className={`w-full h-11 px-7 pt-2 flex items-center justify-between font-mono text-[11px] font-bold z-20 pointer-events-none transition-colors duration-200 ${
+                currentPage === 1 ? 'text-white' : 'text-black'
+              }`}
+            >
               {/* Left: Time */}
               <div className="tracking-tight">9:41</div>
 
               {/* Right: Cellular, WiFi, Battery Wireframe Icons */}
               <div className="flex items-center gap-2">
-                {/* Cellular Signal Bars (Wireframe 4 bars) */}
+                {/* Cellular Signal Bars */}
                 <div className="flex items-end gap-[1.5px] h-3" aria-label="Cellular Signal">
-                  <div className="w-[2.5px] h-1 bg-black border border-black" />
-                  <div className="w-[2.5px] h-1.5 bg-black border border-black" />
-                  <div className="w-[2.5px] h-2 bg-black border border-black" />
-                  <div className="w-[2.5px] h-2.5 bg-black border border-black" />
+                  <div
+                    className={`w-[2.5px] h-1 border transition-colors ${
+                      currentPage === 1 ? 'bg-white border-white' : 'bg-black border-black'
+                    }`}
+                  />
+                  <div
+                    className={`w-[2.5px] h-1.5 border transition-colors ${
+                      currentPage === 1 ? 'bg-white border-white' : 'bg-black border-black'
+                    }`}
+                  />
+                  <div
+                    className={`w-[2.5px] h-2 border transition-colors ${
+                      currentPage === 1 ? 'bg-white border-white' : 'bg-black border-black'
+                    }`}
+                  />
+                  <div
+                    className={`w-[2.5px] h-2.5 border transition-colors ${
+                      currentPage === 1 ? 'bg-white border-white' : 'bg-black border-black'
+                    }`}
+                  />
                 </div>
 
-                {/* WiFi Icon (Wireframe arcs) */}
+                {/* WiFi Icon */}
                 <svg
                   className="w-3.5 h-3.5"
                   viewBox="0 0 24 24"
@@ -161,20 +189,36 @@ export const IPhone13MiniFrame: React.FC<IPhone13MiniFrameProps> = ({
                   <path d="M1.5 9.288a15 15 0 0 1 21 0" />
                 </svg>
 
-                {/* Battery Icon (Wireframe) */}
+                {/* Battery Icon */}
                 <div className="flex items-center">
-                  <div className="w-5 h-2.5 border-[1.5px] border-black rounded-[3px] p-[1px] flex items-center">
-                    <div className="w-3 h-1.5 bg-black rounded-[1px]" />
+                  <div
+                    className={`w-5 h-2.5 border-[1.5px] rounded-[3px] p-[1px] flex items-center transition-colors ${
+                      currentPage === 1 ? 'border-white' : 'border-black'
+                    }`}
+                  >
+                    <div
+                      className={`w-3 h-1.5 rounded-[1px] transition-colors ${
+                        currentPage === 1 ? 'bg-white' : 'bg-black'
+                      }`}
+                    />
                   </div>
-                  <div className="w-[1.5px] h-1 bg-black rounded-r-[1px]" />
+                  <div
+                    className={`w-[1.5px] h-1 rounded-r-[1px] transition-colors ${
+                      currentPage === 1 ? 'bg-white' : 'bg-black'
+                    }`}
+                  />
                 </div>
               </div>
             </div>
 
-            {/* Wireframe Screen Header / Subtle Page Watermark for clarity */}
-            <div className="px-6 pt-1 flex items-center justify-between font-mono text-[9px] text-neutral-400 select-none uppercase tracking-wider">
+            {/* Wireframe Screen Header / Page Watermark */}
+            <div
+              className={`px-6 pt-1 flex items-center justify-between font-mono text-[9px] select-none uppercase tracking-wider z-20 pointer-events-none transition-colors duration-200 ${
+                currentPage === 1 ? 'text-white/80' : 'text-neutral-400'
+              }`}
+            >
               <span>View: Screen_{currentPage}</span>
-              <span>{currentPage === 1 ? 'Page 1 of 2' : 'Page 2 of 2'}</span>
+              <span>{currentPage === 1 ? 'Pagina 1 (Rosso)' : 'Pagina 2'}</span>
             </div>
 
             {/* Main Content Area - Strictly Empty Except For The Single Button */}
@@ -188,9 +232,9 @@ export const IPhone13MiniFrame: React.FC<IPhone13MiniFrameProps> = ({
                     initial="initial"
                     animate="animate"
                     exit="exit"
-                    className="absolute inset-0 flex flex-col items-center justify-center p-6"
+                    className="absolute inset-0 bg-red-600 flex flex-col items-center justify-center p-6"
                   >
-                    {/* Pagina 1: Con dentro SOLO un bottone con scritto "avanti" */}
+                    {/* Pagina 1: Con dentro SOLO un bottone con scritto "avanti" su sfondo rosso */}
                     <WireframeButton
                       label="avanti"
                       direction="forward"
@@ -205,7 +249,7 @@ export const IPhone13MiniFrame: React.FC<IPhone13MiniFrameProps> = ({
                     initial="initial"
                     animate="animate"
                     exit="exit"
-                    className="absolute inset-0 flex flex-col items-center justify-center p-6"
+                    className="absolute inset-0 bg-white flex flex-col items-center justify-center p-6"
                   >
                     {/* Pagina 2: Con dentro SOLO un bottone con scritto "indietro" */}
                     <WireframeButton
@@ -218,10 +262,18 @@ export const IPhone13MiniFrame: React.FC<IPhone13MiniFrameProps> = ({
               </AnimatePresence>
             </div>
 
-            {/* Bottom Home Indicator Bar (Wireframe iPhone Home bar) */}
-            <div className="w-full pb-2 pt-2 flex flex-col items-center justify-center z-20">
-              <div className="w-32 h-1 bg-black rounded-full" />
-              <div className="text-[8px] font-mono text-neutral-400 mt-1 select-none">
+            {/* Bottom Home Indicator Bar */}
+            <div className="w-full pb-2 pt-2 flex flex-col items-center justify-center z-20 pointer-events-none">
+              <div
+                className={`w-32 h-1 rounded-full transition-colors duration-200 ${
+                  currentPage === 1 ? 'bg-white' : 'bg-black'
+                }`}
+              />
+              <div
+                className={`text-[8px] font-mono mt-1 select-none transition-colors duration-200 ${
+                  currentPage === 1 ? 'text-white/80' : 'text-neutral-400'
+                }`}
+              >
                 iPhone 13 mini
               </div>
             </div>

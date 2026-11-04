@@ -99,11 +99,11 @@ export default function App() {
             onClick={() => handleNavigate(1)}
             className={`px-2.5 py-1 text-xs font-mono font-bold uppercase transition-all ${
               currentPage === 1
-                ? 'bg-black text-white shadow-[2px_2px_0_0_#888888]'
+                ? 'bg-red-600 text-white shadow-[2px_2px_0_0_#000000]'
                 : 'text-neutral-700 hover:bg-neutral-200'
             }`}
           >
-            Pagina 1
+            Pagina 1 (Rosso)
           </button>
           <span className="text-neutral-400 font-mono text-xs">→</span>
           <button
@@ -218,11 +218,11 @@ export default function App() {
           <span
             className={`px-1.5 py-0.5 border ${
               currentPage === 1
-                ? 'border-black bg-black text-white font-bold'
+                ? 'border-red-600 bg-red-600 text-white font-bold'
                 : 'border-neutral-300 bg-neutral-100'
             }`}
           >
-            Pagina 1 [avanti]
+            Pagina 1 [avanti] (Rosso)
           </span>
           <span>⇄</span>
           <span

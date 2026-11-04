@@ -14,16 +14,16 @@ export const WireframeButton: React.FC<WireframeButtonProps> = ({
   return (
     <div className="relative group">
       {/* Corner wireframe guide marks */}
-      <span className="absolute -top-2 -left-2 text-[10px] font-mono text-neutral-400 select-none pointer-events-none">
+      <span className="absolute -top-2 -left-2 text-[10px] font-mono text-black/70 select-none pointer-events-none">
         ┌
       </span>
-      <span className="absolute -top-2 -right-2 text-[10px] font-mono text-neutral-400 select-none pointer-events-none">
+      <span className="absolute -top-2 -right-2 text-[10px] font-mono text-black/70 select-none pointer-events-none">
         ┐
       </span>
-      <span className="absolute -bottom-2 -left-2 text-[10px] font-mono text-neutral-400 select-none pointer-events-none">
+      <span className="absolute -bottom-2 -left-2 text-[10px] font-mono text-black/70 select-none pointer-events-none">
         └
       </span>
-      <span className="absolute -bottom-2 -right-2 text-[10px] font-mono text-neutral-400 select-none pointer-events-none">
+      <span className="absolute -bottom-2 -right-2 text-[10px] font-mono text-black/70 select-none pointer-events-none">
         ┘
       </span>
 
