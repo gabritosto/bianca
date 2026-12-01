@@ -1,0 +1,89 @@
+{
+  "fileKey": "I3soxhguiGRMmm8SRvSDGU",
+  "fileName": "Document",
+  "activeTheme": "Layout colorato",
+  "colors": {
+    "nero": {
+      "bg-screen": "#000000FF",
+      "bg-surface": "#0D0D0DFF",
+      "bg-surface-alt": "#1E1E1EFF",
+      "text-primary": "#FFFFFFFF",
+      "text-secondary": "#BDBDBDFF",
+      "text-muted": "#9A9A9AFF",
+      "text-on-action": "#000000FF",
+      "brand-primary": "#FF2A1FFF",
+      "brand-primary-soft": "#3F0000FF",
+      "action-bg": "#FFFFFFFF",
+      "border-default": "#2A2A2AFF",
+      "border-selected": "#FFFFFFFF",
+      "state-success": "#4ADE80FF",
+      "state-error": "#FF6B5EFF",
+      "mood": {
+        "felice": "#FF3B2EFF",
+        "calmo": "#E8231AFF",
+        "carico": "#D91A12FF",
+        "stanco": "#8F0E09FF",
+        "ansioso": "#B8120DFF",
+        "triste": "#6E0A07FF",
+        "arrabbiato": "#C41410FF",
+        "annoiato": "#7A0C08FF",
+        "stressato": "#A81210FF"
+      }
+    },
+    "colorato": {
+      "bg-screen": "#FFE3F4FF",
+      "bg-surface": "#FFFFFFFF",
+      "bg-surface-alt": "#F0E8FFFF",
+      "text-primary": "#241B3AFF",
+      "text-secondary": "#6B5B8CFF",
+      "text-muted": "#9A8DB5FF",
+      "text-on-action": "#FFFFFFFF",
+      "brand-primary": "#E91E8CFF",
+      "brand-primary-soft": "#FFD1EEFF",
+      "action-bg": "#E91E8CFF",
+      "border-default": "#241B3AFF",
+      "border-selected": "#E91E8CFF",
+      "state-success": "#A8E6B0FF",
+      "state-error": "#FF8A80FF",
+      "mood": {
+        "felice": "#FFD66BFF",
+        "calmo": "#8BE3F2FF",
+        "carico": "#FFB3E1FF",
+        "stanco": "#CBA6F7FF",
+        "ansioso": "#FFB38AFF",
+        "triste": "#9DB8FFFF",
+        "arrabbiato": "#FF8A80FF",
+        "annoiato": "#A8E6B0FF",
+        "stressato": "#E6B3FFFF"
+      }
+    }
+  },
+  "metrics": {
+    "spacing": [2, 4, 8, 12, 16, 20, 24, 28, 32, 40, 48],
+    "radius": { "sm": 8, "md": 16, "lg": 24, "xl": 32, "pill": 999 },
+    "size": {
+      "screen-width": 393,
+      "screen-height": 852,
+      "status-bar": 54,
+      "tab-bar": 83,
+      "button-height": 64,
+      "button-height-sm": 52,
+      "icon-md": 24,
+      "avatar": 48
+    },
+    "stroke": { "thin": 1, "medium": 2, "thick": 3 }
+  },
+  "typography": {
+    "colorato": {
+      "display": { "family": "Fredoka", "weight": 600, "size": 34 },
+      "title": { "family": "Fredoka", "weight": 600, "size": 30 },
+      "heading": { "family": "Fredoka", "weight": 600, "size": 24 },
+      "subheading": { "family": "Fredoka", "weight": 600, "size": 20 },
+      "body": { "family": "Plus Jakarta Sans", "weight": 500, "size": 13, "lineHeight": 18 },
+      "caption": { "family": "Plus Jakarta Sans", "weight": 500, "size": 12, "lineHeight": 18 },
+      "label": { "family": "Plus Jakarta Sans", "weight": 800, "size": 13 },
+      "button": { "family": "Plus Jakarta Sans", "weight": 800, "size": 16 },
+      "tabLabel": { "family": "Plus Jakarta Sans", "weight": 700, "size": 10 }
+    }
+  }
+}
