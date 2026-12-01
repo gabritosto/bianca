@@ -2,11 +2,17 @@
 <html lang="it">
   <head>
     <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
     <title>Wireframe iPhone 13 mini</title>
-    <meta name="description" content="Applicazione mobile wireframe in formato iPhone 13 mini con navigazione a due pagine in puro HTML5 statico." />
+    <meta
+      name="description"
+      content="Prototipo wireframe in formato iPhone 13 mini in puro HTML5 statico."
+    />
     <meta property="og:title" content="Wireframe iPhone 13 mini" />
-    <meta property="og:description" content="Applicazione mobile wireframe in formato iPhone 13 mini con navigazione a due pagine in puro HTML5 statico." />
+    <meta
+      property="og:description"
+      content="Prototipo wireframe in formato iPhone 13 mini in puro HTML5 statico."
+    />
     <meta property="og:type" content="website" />
     <meta name="twitter:card" content="summary_large_image" />
 
@@ -14,534 +20,621 @@
     <script src="https://cdn.tailwindcss.com"></script>
 
     <style>
-      /* Blueprint wireframe patterns */
-      .bg-wireframe-grid {
-        background-size: 24px 24px;
-        background-image: 
-          linear-gradient(to right, rgba(0, 0, 0, 0.07) 1px, transparent 1px),
-          linear-gradient(to bottom, rgba(0, 0, 0, 0.07) 1px, transparent 1px);
-      }
-      .bg-screen-grid {
-        background-size: 20px 20px;
-        background-image: 
-          linear-gradient(to right, rgba(0, 0, 0, 0.06) 1px, transparent 1px),
-          linear-gradient(to bottom, rgba(0, 0, 0, 0.06) 1px, transparent 1px);
-      }
-      .bg-screen-grid-red {
-        background-size: 20px 20px;
-        background-image: 
-          linear-gradient(to right, rgba(255, 255, 255, 0.12) 1px, transparent 1px),
-          linear-gradient(to bottom, rgba(255, 255, 255, 0.12) 1px, transparent 1px);
-      }
       ::selection {
-        background-color: #000000;
+        background-color: #171717;
         color: #ffffff;
       }
-      /* Smooth transitions for wireframe button */
-      .wf-button {
-        transition: all 0.1s ease-in-out;
+
+      .phone-scroll::-webkit-scrollbar {
+        width: 0px;
+        height: 0px;
       }
-      .wf-button:hover {
-        background-color: #f5f5f5;
-        box-shadow: 5px 5px 0px 0px #000000;
+
+      .wf-pressable {
+        transition: transform 0.1s ease, background-color 0.15s ease, border-color 0.15s ease;
+        -webkit-tap-highlight-color: transparent;
       }
-      .wf-button:active {
-        transform: translate(2px, 2px);
-        box-shadow: 0px 0px 0px 0px #000000;
+      .wf-pressable:active {
+        transform: scale(0.985);
       }
     </style>
   </head>
-  <body class="min-h-screen bg-neutral-100 text-black flex flex-col font-sans select-none relative bg-wireframe-grid antialiased">
+  <body class="min-h-[100dvh] bg-white sm:bg-[#1B1B1B] text-neutral-900 flex items-center justify-center sm:p-6 select-none antialiased">
     
-    <!-- Top Architectural Blueprint Header -->
-    <header class="sticky top-0 z-40 bg-white/95 backdrop-blur-sm border-b-2 border-black px-4 sm:px-6 py-2.5 flex items-center justify-between shadow-[0_2px_0_0_#000000]">
-      <!-- Left: Project & Device Info -->
-      <div class="flex items-center gap-3">
-        <div class="w-8 h-8 border-2 border-black bg-black text-white flex items-center justify-center font-mono font-bold text-xs shadow-[2px_2px_0_0_#000000]">
-          WF
+    <!-- Unico Canvas iPhone 13 mini: 375 x 812 pt -->
+    <main class="w-full max-w-[375px] h-[100dvh] max-h-[812px] sm:w-[375px] sm:h-[812px] bg-white text-neutral-900 sm:rounded-[46px] sm:shadow-[0_24px_60px_rgba(0,0,0,0.55)] sm:ring-1 sm:ring-neutral-700/60 overflow-hidden relative flex flex-col">
+
+      <!-- ==================== SCREEN 1: 05 - Home ==================== -->
+      <section id="screen-1" class="w-full h-full flex flex-col justify-between">
+        <!-- Status Bar -->
+        <div class="w-full h-12 px-7 pt-2 flex items-center justify-between shrink-0">
+          <span class="text-[13px] font-semibold tracking-tight text-neutral-900">9:41</span>
+          <div class="w-[108px] h-[27px] bg-[#E5E5E5] rounded-full"></div>
+          <div class="flex items-center">
+            <div class="w-[22px] h-[11px] border border-neutral-800 rounded-[3px] p-[1.5px] flex items-center">
+              <div class="w-full h-full bg-white rounded-[1px]"></div>
+            </div>
+            <div class="w-[1.5px] h-[4px] bg-neutral-800 rounded-r-[1px] ml-[1px]"></div>
+          </div>
         </div>
-        <div>
-          <div class="flex items-center gap-2">
-            <h1 class="font-mono font-black text-xs sm:text-sm tracking-wider uppercase">
-              Wireframe Prototype
+
+        <!-- Scrollable Content -->
+        <div class="flex-1 px-5 pt-2 pb-3 flex flex-col justify-between overflow-y-auto phone-scroll">
+          <div>
+            <!-- Greeting -->
+            <h1 class="text-[22px] font-bold tracking-tight text-neutral-900 leading-tight">
+              Ciao, Giulia
             </h1>
-            <span class="hidden sm:inline-block border border-black bg-neutral-100 text-[10px] font-mono font-bold px-1.5 py-0.2">
-              STATIC HTML5
-            </span>
-          </div>
-          <p class="text-[11px] font-mono text-neutral-500 hidden sm:block">
-            iPhone 13 mini · 375 × 812 pt (19.5:9)
-          </p>
-        </div>
-      </div>
+            <p class="text-[11.5px] text-neutral-500 leading-[1.4] mt-1">
+              Lorem ipsum dolor sit amet, consectetur adipiscing elit sed do.
+            </p>
 
-      <!-- Center: Current Screen Indicator (Clickable Vanilla JS) -->
-      <div class="flex items-center gap-1 sm:gap-2 bg-neutral-100 border-2 border-black p-1">
-        <button
-          type="button"
-          id="nav-tab-1"
-          onclick="goToPage(1)"
-          class="px-2.5 py-1 text-xs font-mono font-bold uppercase transition-all bg-red-600 text-white shadow-[2px_2px_0_0_#000000] cursor-pointer"
-        >
-          Pagina 1 (Rosso)
-        </button>
-        <span class="text-neutral-400 font-mono text-xs">→</span>
-        <button
-          type="button"
-          id="nav-tab-2"
-          onclick="goToPage(2)"
-          class="px-2.5 py-1 text-xs font-mono font-bold uppercase transition-all text-neutral-700 hover:bg-neutral-200 cursor-pointer"
-        >
-          Pagina 2
-        </button>
-      </div>
+            <!-- Hero Check-in Card -->
+            <div class="mt-3.5 bg-[#F4F4F4] border border-neutral-300 rounded-2xl p-4">
+              <h2 class="text-[15px] font-semibold text-neutral-900 leading-snug">
+                Come ti senti oggi?
+              </h2>
+              <p class="text-[11.5px] text-neutral-500 mt-1">
+                Lorem ipsum dolor sit amet, consectetur.
+              </p>
+              <button
+                type="button"
+                onclick="navigateTo(2)"
+                class="wf-pressable w-full mt-3.5 bg-[#1C1C1C] hover:bg-black text-white text-[13px] font-semibold py-3 rounded-xl cursor-pointer text-center"
+              >
+                Registra il tuo umore
+              </button>
+            </div>
 
-      <!-- Right: Viewport Controls -->
-      <div class="flex items-center gap-1.5 sm:gap-2">
-        <!-- Grid Toggle -->
-        <button
-          type="button"
-          id="toggle-grid-btn"
-          onclick="toggleGrid()"
-          title="Mostra / Nascondi griglia"
-          class="p-1.5 sm:px-2.5 sm:py-1 border-2 border-black flex items-center gap-1.5 text-xs font-mono font-bold cursor-pointer transition-all bg-black text-white shadow-[2px_2px_0_0_#555555]"
-        >
-          <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-            <rect width="18" height="18" x="3" y="3" rx="2"/>
-            <path d="M3 9h18M3 15h18M9 3v18M15 3v18"/>
-          </svg>
-          <span class="hidden md:inline">Griglia</span>
-        </button>
-
-        <!-- Zoom Controls -->
-        <div class="hidden sm:flex items-center border-2 border-black bg-white">
-          <button
-            type="button"
-            onclick="adjustZoom(-0.1)"
-            class="p-1 hover:bg-neutral-100 border-r border-black cursor-pointer"
-            title="Riduci zoom"
-          >
-            <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-              <circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/><line x1="8" y1="11" x2="14" y2="11"/>
-            </svg>
-          </button>
-          <span id="zoom-label" class="px-2 font-mono text-[11px] font-bold min-w-[42px] text-center">
-            90%
-          </span>
-          <button
-            type="button"
-            onclick="adjustZoom(0.1)"
-            class="p-1 hover:bg-neutral-100 border-l border-black cursor-pointer"
-            title="Aumenta zoom"
-          >
-            <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-              <circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/><line x1="11" y1="8" x2="11" y2="14"/><line x1="8" y1="11" x2="14" y2="11"/>
-            </svg>
-          </button>
-        </div>
-
-        <!-- 1:1 Reset -->
-        <button
-          type="button"
-          onclick="setZoom(1)"
-          title="Scala reale 100%"
-          class="p-1.5 border-2 border-black bg-white hover:bg-neutral-100 cursor-pointer hidden md:flex items-center gap-1 text-xs font-mono font-bold"
-        >
-          <span>1:1</span>
-        </button>
-
-        <!-- Reset to Page 1 -->
-        <button
-          type="button"
-          onclick="goToPage(1)"
-          title="Ricomincia da Pagina 1"
-          class="p-1.5 border-2 border-black bg-white hover:bg-neutral-100 cursor-pointer flex items-center"
-        >
-          <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-            <path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/>
-            <path d="M3 3v5h5"/>
-          </svg>
-        </button>
-      </div>
-    </header>
-
-    <!-- Main Studio Canvas Area -->
-    <main class="flex-1 flex flex-col items-center justify-start p-4 sm:p-8 pt-12 sm:pt-14 overflow-x-auto min-h-[920px]">
-      <div id="device-scaler" class="relative my-auto pb-16 transition-transform duration-200" style="transform: scale(0.9); transform-origin: top center;">
-        
-        <!-- Outer Dimension Guide Markers (Architectural Specs) -->
-        <div class="absolute -top-10 left-0 right-0 flex items-center justify-between text-[11px] font-mono text-neutral-600 select-none pointer-events-none px-4">
-          <span class="flex items-center gap-1.5">
-            <span class="inline-block w-2.5 h-[1px] bg-neutral-400"></span>
-            <span>iPhone 13 mini</span>
-            <span class="text-neutral-400">/</span>
-            <span>5.4" Super Retina XDR</span>
-          </span>
-          <span class="flex items-center gap-1">
-            <span class="border border-neutral-400 px-1 py-0.5 text-[10px] bg-white">
-              375 × 812 pt
-            </span>
-          </span>
-        </div>
-
-        <!-- Dimension Line - Top Width -->
-        <div class="absolute -top-4 left-6 right-6 flex items-center pointer-events-none select-none">
-          <div class="w-[1px] h-2 bg-neutral-400"></div>
-          <div class="flex-1 h-[1px] bg-neutral-300 relative">
-            <span class="absolute -top-3 left-1/2 -translate-x-1/2 text-[9px] font-mono bg-neutral-100 px-1 text-neutral-500">
-              375 pt
-            </span>
-          </div>
-          <div class="w-[1px] h-2 bg-neutral-400"></div>
-        </div>
-
-        <!-- Dimension Line - Right Height -->
-        <div class="absolute -right-7 top-6 bottom-6 flex flex-col items-center pointer-events-none select-none">
-          <div class="w-2 h-[1px] bg-neutral-400"></div>
-          <div class="flex-1 w-[1px] bg-neutral-300 relative">
-            <span class="absolute top-1/2 -left-3 -translate-y-1/2 -rotate-90 text-[9px] font-mono bg-neutral-100 px-1 text-neutral-500 whitespace-nowrap">
-              812 pt
-            </span>
-          </div>
-          <div class="w-2 h-[1px] bg-neutral-400"></div>
-        </div>
-
-        <!-- Device Physical Frame Wrapper -->
-        <div class="relative">
-          <!-- Left Side Buttons -->
-          <div class="absolute -left-[5px] top-[115px] w-[5px] h-[26px] bg-white border-2 border-r-0 border-black rounded-l-[3px]" title="Silent Switch"></div>
-          <div class="absolute -left-[6px] top-[160px] w-[6px] h-[50px] bg-white border-2 border-r-0 border-black rounded-l-[3px]" title="Volume +"></div>
-          <div class="absolute -left-[6px] top-[225px] w-[6px] h-[50px] bg-white border-2 border-r-0 border-black rounded-l-[3px]" title="Volume -"></div>
-
-          <!-- Right Side Button -->
-          <div class="absolute -right-[6px] top-[175px] w-[6px] h-[68px] bg-white border-2 border-l-0 border-black rounded-r-[3px]" title="Side Button"></div>
-
-          <!-- iPhone 13 mini Outer Bezel Chassis -->
-          <div class="w-[399px] h-[836px] bg-white border-[3px] border-black rounded-[52px] shadow-[10px_10px_0px_0px_#000000] p-[10px] flex items-center justify-center relative">
-            
-            <!-- Inner Screen Viewport: Exactly 375 x 812 pt -->
-            <div id="phone-screen" class="w-[375px] h-[812px] bg-red-600 border-2 border-black rounded-[42px] overflow-hidden relative flex flex-col justify-between select-none transition-colors duration-300">
-              
-              <!-- Screen Grid Pattern Overlay -->
-              <div id="screen-grid" class="absolute inset-0 bg-screen-grid-red pointer-events-none z-10 opacity-70"></div>
-
-              <!-- iPhone 13 mini Notch (20% narrower than older models: 124x28px) -->
-              <div class="absolute top-0 left-1/2 -translate-x-1/2 w-[124px] h-[28px] bg-white border-b-2 border-x-2 border-black rounded-b-[16px] z-30 flex items-center justify-center gap-3 px-3 shadow-[0px_1px_0px_0px_#000000] pointer-events-none">
-                <!-- Speaker Earpiece Grill -->
-                <div class="w-10 h-1 border border-black bg-neutral-200 rounded-full"></div>
-                <!-- Front Camera Lens -->
-                <div class="w-2.5 h-2.5 rounded-full border border-black bg-white flex items-center justify-center">
-                  <div class="w-1 h-1 rounded-full bg-black"></div>
+            <!-- Riepilogo di oggi -->
+            <div class="mt-4">
+              <h2 class="text-[13.5px] font-semibold text-neutral-900 mb-2">
+                Riepilogo di oggi
+              </h2>
+              <div class="grid grid-cols-3 gap-2.5">
+                <div class="bg-white border border-neutral-300 rounded-xl p-3 flex flex-col justify-between h-[76px]">
+                  <span class="text-[17px] font-bold text-neutral-900 leading-none">5 gg</span>
+                  <span class="text-[11px] text-neutral-500">Streak</span>
+                </div>
+                <div class="bg-white border border-neutral-300 rounded-xl p-3 flex flex-col justify-between h-[76px]">
+                  <span id="home-checkin-count" class="text-[17px] font-bold text-neutral-900 leading-none">3</span>
+                  <span class="text-[11px] text-neutral-500">Check-in</span>
+                </div>
+                <div class="bg-white border border-neutral-300 rounded-xl p-3 flex flex-col justify-between h-[76px]">
+                  <span class="text-[17px] font-bold text-neutral-900 leading-none">3,8</span>
+                  <span class="text-[11px] text-neutral-500">Umore medio</span>
                 </div>
               </div>
+            </div>
 
-              <!-- Wireframe Status Bar -->
-              <div id="status-bar" class="w-full h-11 px-7 pt-2 flex items-center justify-between font-mono text-[11px] font-bold z-20 pointer-events-none text-white transition-colors duration-200">
-                <!-- Left: Time -->
-                <div class="tracking-tight">9:41</div>
-
-                <!-- Right: Signal, WiFi, Battery -->
-                <div class="flex items-center gap-2">
-                  <!-- Cellular Signal Bars -->
-                  <div class="flex items-end gap-[1.5px] h-3">
-                    <div id="sig-1" class="w-[2.5px] h-1 border bg-white border-white transition-colors"></div>
-                    <div id="sig-2" class="w-[2.5px] h-1.5 border bg-white border-white transition-colors"></div>
-                    <div id="sig-3" class="w-[2.5px] h-2 border bg-white border-white transition-colors"></div>
-                    <div id="sig-4" class="w-[2.5px] h-2.5 border bg-white border-white transition-colors"></div>
-                  </div>
-
-                  <!-- WiFi Icon -->
-                  <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
-                    <path d="M12 20h.01"/>
-                    <path d="M8.5 16.429a5 5 0 0 1 7 0"/>
-                    <path d="M5 12.859a10 10 0 0 1 14 0"/>
-                    <path d="M1.5 9.288a15 15 0 0 1 21 0"/>
-                  </svg>
-
-                  <!-- Battery Icon -->
-                  <div class="flex items-center">
-                    <div id="bat-shell" class="w-5 h-2.5 border-[1.5px] border-white rounded-[3px] p-[1px] flex items-center transition-colors">
-                      <div id="bat-fill" class="w-3 h-1.5 bg-white rounded-[1px] transition-colors"></div>
-                    </div>
-                    <div id="bat-tip" class="w-[1.5px] h-1 bg-white rounded-r-[1px] transition-colors"></div>
-                  </div>
-                </div>
+            <!-- La tua settimana -->
+            <div class="mt-4">
+              <h2 class="text-[13.5px] font-semibold text-neutral-900 mb-2.5">
+                La tua settimana
+              </h2>
+              <div class="grid grid-cols-7 gap-1 text-center">
+                <button type="button" onclick="selectWeekday(0)" class="flex flex-col items-center cursor-pointer">
+                  <span id="day-dot-0" class="w-8 h-8 rounded-full bg-[#DCDCDC] border border-neutral-300 block transition-all"></span>
+                  <span id="day-lbl-0" class="text-[10px] text-neutral-500 mt-1.5">L</span>
+                </button>
+                <button type="button" onclick="selectWeekday(1)" class="flex flex-col items-center cursor-pointer">
+                  <span id="day-dot-1" class="w-8 h-8 rounded-full bg-[#DCDCDC] border border-neutral-300 block transition-all"></span>
+                  <span id="day-lbl-1" class="text-[10px] text-neutral-500 mt-1.5">M</span>
+                </button>
+                <button type="button" onclick="selectWeekday(2)" class="flex flex-col items-center cursor-pointer">
+                  <span id="day-dot-2" class="w-8 h-8 rounded-full bg-[#DCDCDC] border border-neutral-300 block transition-all"></span>
+                  <span id="day-lbl-2" class="text-[10px] text-neutral-500 mt-1.5">M</span>
+                </button>
+                <button type="button" onclick="selectWeekday(3)" class="flex flex-col items-center cursor-pointer">
+                  <span id="day-dot-3" class="w-8 h-8 rounded-full bg-[#DCDCDC] border border-neutral-300 block transition-all"></span>
+                  <span id="day-lbl-3" class="text-[10px] text-neutral-500 mt-1.5">G</span>
+                </button>
+                <button type="button" onclick="selectWeekday(4)" class="flex flex-col items-center cursor-pointer">
+                  <span id="day-dot-4" class="w-8 h-8 rounded-full bg-[#E5E5E5] border-2 border-neutral-900 block transition-all"></span>
+                  <span id="day-lbl-4" class="text-[10px] text-neutral-900 font-semibold mt-1.5">V</span>
+                </button>
+                <button type="button" onclick="selectWeekday(5)" class="flex flex-col items-center cursor-pointer">
+                  <span id="day-dot-5" class="w-8 h-8 rounded-full bg-white border border-neutral-300 block transition-all"></span>
+                  <span id="day-lbl-5" class="text-[10px] text-neutral-500 mt-1.5">S</span>
+                </button>
+                <button type="button" onclick="selectWeekday(6)" class="flex flex-col items-center cursor-pointer">
+                  <span id="day-dot-6" class="w-8 h-8 rounded-full bg-white border border-neutral-300 block transition-all"></span>
+                  <span id="day-lbl-6" class="text-[10px] text-neutral-500 mt-1.5">D</span>
+                </button>
               </div>
-
-              <!-- Wireframe Screen Header / Watermark -->
-              <div id="screen-watermark" class="px-6 pt-1 flex items-center justify-between font-mono text-[9px] select-none uppercase tracking-wider z-20 pointer-events-none text-white/80 transition-colors duration-200">
-                <span id="wm-screen-label">View: Screen_1</span>
-                <span id="wm-page-label">Pagina 1 (Rosso)</span>
-              </div>
-
-              <!-- Main Content Area: Strictly Contains ONLY The Requested Buttons -->
-              <div class="flex-1 relative flex items-center justify-center overflow-hidden">
-                
-                <!-- PAGINA 1: Con dentro SOLO un bottone con scritto "avanti" e sfondo ROSSO -->
-                <div id="page-1" class="absolute inset-0 flex flex-col items-center justify-center p-6 transition-all duration-200">
-                  <div class="relative group">
-                    <!-- Corner wireframe marks -->
-                    <span class="absolute -top-2 -left-2 text-[10px] font-mono text-black/70 select-none pointer-events-none">┌</span>
-                    <span class="absolute -top-2 -right-2 text-[10px] font-mono text-black/70 select-none pointer-events-none">┐</span>
-                    <span class="absolute -bottom-2 -left-2 text-[10px] font-mono text-black/70 select-none pointer-events-none">└</span>
-                    <span class="absolute -bottom-2 -right-2 text-[10px] font-mono text-black/70 select-none pointer-events-none">┘</span>
-
-                    <!-- Single Button: "avanti" -->
-                    <button
-                      type="button"
-                      id="btn-avanti"
-                      onclick="goToPage(2)"
-                      class="wf-button relative flex items-center justify-center gap-3 px-8 py-3.5 min-w-[170px] min-h-[48px] bg-white text-black font-mono font-bold text-base tracking-wider border-2 border-black rounded-none shadow-[4px_4px_0px_0px_#000000] cursor-pointer select-none"
-                      aria-label="avanti"
-                    >
-                      <span>avanti</span>
-                      <span class="font-mono text-lg font-bold leading-none select-none" aria-hidden="true">→</span>
-                    </button>
-
-                    <!-- Spec label -->
-                    <div class="absolute -bottom-6 left-1/2 -translate-x-1/2 whitespace-nowrap opacity-0 group-hover:opacity-100 transition-opacity pointer-events-none">
-                      <span class="text-[9px] font-mono text-black uppercase tracking-widest bg-white px-1 border border-black">
-                        btn:avanti
-                      </span>
-                    </div>
-                  </div>
-                </div>
-
-                <!-- PAGINA 2: Con dentro SOLO un bottone con scritto "indietro" e sfondo BIANCO -->
-                <div id="page-2" class="absolute inset-0 hidden flex-col items-center justify-center p-6 transition-all duration-200">
-                  <div class="relative group">
-                    <!-- Corner wireframe marks -->
-                    <span class="absolute -top-2 -left-2 text-[10px] font-mono text-black/70 select-none pointer-events-none">┌</span>
-                    <span class="absolute -top-2 -right-2 text-[10px] font-mono text-black/70 select-none pointer-events-none">┐</span>
-                    <span class="absolute -bottom-2 -left-2 text-[10px] font-mono text-black/70 select-none pointer-events-none">└</span>
-                    <span class="absolute -bottom-2 -right-2 text-[10px] font-mono text-black/70 select-none pointer-events-none">┘</span>
-
-                    <!-- Single Button: "indietro" -->
-                    <button
-                      type="button"
-                      id="btn-indietro"
-                      onclick="goToPage(1)"
-                      class="wf-button relative flex items-center justify-center gap-3 px-8 py-3.5 min-w-[170px] min-h-[48px] bg-white text-black font-mono font-bold text-base tracking-wider border-2 border-black rounded-none shadow-[4px_4px_0px_0px_#000000] cursor-pointer select-none"
-                      aria-label="indietro"
-                    >
-                      <span class="font-mono text-lg font-bold leading-none select-none" aria-hidden="true">←</span>
-                      <span>indietro</span>
-                    </button>
-
-                    <!-- Spec label -->
-                    <div class="absolute -bottom-6 left-1/2 -translate-x-1/2 whitespace-nowrap opacity-0 group-hover:opacity-100 transition-opacity pointer-events-none">
-                      <span class="text-[9px] font-mono text-black uppercase tracking-widest bg-white px-1 border border-black">
-                        btn:indietro
-                      </span>
-                    </div>
-                  </div>
-                </div>
-
-              </div>
-
-              <!-- Bottom Home Indicator Bar -->
-              <div class="w-full pb-2 pt-2 flex flex-col items-center justify-center z-20 pointer-events-none">
-                <div id="home-indicator" class="w-32 h-1 bg-white rounded-full transition-colors duration-200"></div>
-                <div id="home-label" class="text-[8px] font-mono text-white/80 mt-1 select-none transition-colors duration-200">
-                  iPhone 13 mini
-                </div>
-              </div>
-
             </div>
           </div>
+
+          <!-- Consiglio del giorno -->
+          <div class="mt-3 bg-white border border-neutral-300 rounded-2xl p-3.5">
+            <h2 class="text-[13px] font-semibold text-neutral-900">
+              Consiglio del giorno
+            </h2>
+            <p class="text-[11px] text-neutral-500 leading-[1.45] mt-1">
+              Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor.
+            </p>
+          </div>
         </div>
 
-      </div>
+        <!-- Bottom Tab Bar + Home Indicator -->
+        <div class="border-t border-neutral-200 bg-white shrink-0">
+          <div class="grid grid-cols-4 px-4 pt-2.5 pb-1">
+            <button
+              type="button"
+              onclick="navigateTo(1)"
+              class="flex flex-col items-center gap-1 cursor-pointer"
+            >
+              <span class="w-5 h-5 rounded-[5px] bg-[#1C1C1C] block"></span>
+              <span class="text-[10px] font-semibold text-neutral-900">Home</span>
+            </button>
+            <button
+              type="button"
+              onclick="navigateTo(3)"
+              class="flex flex-col items-center gap-1 cursor-pointer group"
+            >
+              <span class="w-5 h-5 rounded-full border border-neutral-500 group-hover:border-neutral-900 block"></span>
+              <span class="text-[10px] text-neutral-500 group-hover:text-neutral-900">Mappa</span>
+            </button>
+            <button
+              type="button"
+              class="flex flex-col items-center gap-1 cursor-pointer group"
+              aria-label="Bacheca"
+            >
+              <span class="w-5 h-4 mt-0.5 rounded-full border border-neutral-500 group-hover:border-neutral-900 block"></span>
+              <span class="text-[10px] text-neutral-500 group-hover:text-neutral-900">Bacheca</span>
+            </button>
+            <button
+              type="button"
+              class="flex flex-col items-center gap-1 cursor-pointer group"
+              aria-label="Profilo"
+            >
+              <svg class="w-5 h-5 text-neutral-500 group-hover:text-neutral-900" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                <circle cx="12" cy="8" r="4"></circle>
+                <path d="M5 20c0-3.5 3.1-5.5 7-5.5s7 2 7 5.5"></path>
+              </svg>
+              <span class="text-[10px] text-neutral-500 group-hover:text-neutral-900">Profilo</span>
+            </button>
+          </div>
+          <div class="pb-2 pt-1.5 flex justify-center">
+            <div class="w-32 h-[4px] bg-neutral-900 rounded-full"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== SCREEN 2: 06 - Scelta umore ==================== -->
+      <section id="screen-2" class="hidden w-full h-full flex-col justify-between">
+        <!-- Status Bar -->
+        <div class="w-full h-12 px-7 pt-2 flex items-center justify-between shrink-0">
+          <span class="text-[13px] font-semibold tracking-tight text-neutral-900">9:41</span>
+          <div class="w-[108px] h-[27px] bg-[#E5E5E5] rounded-full"></div>
+          <div class="flex items-center">
+            <div class="w-[22px] h-[11px] border border-neutral-800 rounded-[3px] p-[1.5px] flex items-center">
+              <div class="w-full h-full bg-white rounded-[1px]"></div>
+            </div>
+            <div class="w-[1.5px] h-[4px] bg-neutral-800 rounded-r-[1px] ml-[1px]"></div>
+          </div>
+        </div>
+
+        <!-- Top Navigation Header -->
+        <div class="px-5 pt-1 flex items-center justify-between shrink-0">
+          <button
+            type="button"
+            onclick="navigateTo(1)"
+            class="w-8 h-8 -ml-2 flex items-center justify-center rounded-full hover:bg-neutral-100 cursor-pointer text-neutral-900"
+            aria-label="Indietro"
+          >
+            <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <polyline points="15 18 9 12 15 6"></polyline>
+            </svg>
+          </button>
+          <span class="text-[14px] font-semibold text-neutral-900">Check-in</span>
+          <span class="w-6"></span>
+        </div>
+
+        <!-- Main Content -->
+        <div class="flex-1 px-5 pt-3 pb-4 flex flex-col justify-between overflow-y-auto phone-scroll">
+          <div>
+            <p class="text-center text-[11px] text-neutral-500">
+              Passo 1 di 3
+            </p>
+
+            <h1 class="text-[22px] font-bold tracking-tight text-neutral-900 mt-3 leading-tight">
+              Come ti senti?
+            </h1>
+            <p class="text-[11.5px] text-neutral-500 leading-[1.4] mt-1">
+              Lorem ipsum dolor sit amet, consectetur adipiscing elit sed do eiusmod.
+            </p>
+
+            <!-- 3x3 Mood Grid -->
+            <div id="mood-grid" class="grid grid-cols-3 gap-2.5 mt-5">
+              <button type="button" data-mood="Felice" onclick="selectMood('Felice')" class="mood-card wf-pressable bg-white border border-neutral-300 rounded-2xl py-3.5 px-2 flex flex-col items-center justify-center gap-2.5 cursor-pointer">
+                <span class="mood-circle w-10 h-10 rounded-full border border-neutral-400 bg-white block transition-colors"></span>
+                <span class="mood-label text-[11.5px] font-medium text-neutral-800">Felice</span>
+              </button>
+
+              <button type="button" data-mood="Calmo" onclick="selectMood('Calmo')" class="mood-card wf-pressable bg-white border-2 border-neutral-900 rounded-2xl py-3.5 px-2 flex flex-col items-center justify-center gap-2.5 cursor-pointer">
+                <span class="mood-circle w-10 h-10 rounded-full border border-neutral-900 bg-neutral-100 block transition-colors"></span>
+                <span class="mood-label text-[11.5px] font-bold text-neutral-900">Calmo</span>
+              </button>
+
+              <button type="button" data-mood="Carico" onclick="selectMood('Carico')" class="mood-card wf-pressable bg-white border border-neutral-300 rounded-2xl py-3.5 px-2 flex flex-col items-center justify-center gap-2.5 cursor-pointer">
+                <span class="mood-circle w-10 h-10 rounded-full border border-neutral-400 bg-white block transition-colors"></span>
+                <span class="mood-label text-[11.5px] font-medium text-neutral-800">Carico</span>
+              </button>
+
+              <button type="button" data-mood="Stanco" onclick="selectMood('Stanco')" class="mood-card wf-pressable bg-white border border-neutral-300 rounded-2xl py-3.5 px-2 flex flex-col items-center justify-center gap-2.5 cursor-pointer">
+                <span class="mood-circle w-10 h-10 rounded-full border border-neutral-400 bg-white block transition-colors"></span>
+                <span class="mood-label text-[11.5px] font-medium text-neutral-800">Stanco</span>
+              </button>
+
+              <button type="button" data-mood="Ansioso" onclick="selectMood('Ansioso')" class="mood-card wf-pressable bg-white border border-neutral-300 rounded-2xl py-3.5 px-2 flex flex-col items-center justify-center gap-2.5 cursor-pointer">
+                <span class="mood-circle w-10 h-10 rounded-full border border-neutral-400 bg-white block transition-colors"></span>
+                <span class="mood-label text-[11.5px] font-medium text-neutral-800">Ansioso</span>
+              </button>
+
+              <button type="button" data-mood="Triste" onclick="selectMood('Triste')" class="mood-card wf-pressable bg-white border border-neutral-300 rounded-2xl py-3.5 px-2 flex flex-col items-center justify-center gap-2.5 cursor-pointer">
+                <span class="mood-circle w-10 h-10 rounded-full border border-neutral-400 bg-white block transition-colors"></span>
+                <span class="mood-label text-[11.5px] font-medium text-neutral-800">Triste</span>
+              </button>
+
+              <button type="button" data-mood="Arrabbiato" onclick="selectMood('Arrabbiato')" class="mood-card wf-pressable bg-white border border-neutral-300 rounded-2xl py-3.5 px-2 flex flex-col items-center justify-center gap-2.5 cursor-pointer">
+                <span class="mood-circle w-10 h-10 rounded-full border border-neutral-400 bg-white block transition-colors"></span>
+                <span class="mood-label text-[11.5px] font-medium text-neutral-800">Arrabbiato</span>
+              </button>
+
+              <button type="button" data-mood="Annoiato" onclick="selectMood('Annoiato')" class="mood-card wf-pressable bg-white border border-neutral-300 rounded-2xl py-3.5 px-2 flex flex-col items-center justify-center gap-2.5 cursor-pointer">
+                <span class="mood-circle w-10 h-10 rounded-full border border-neutral-400 bg-white block transition-colors"></span>
+                <span class="mood-label text-[11.5px] font-medium text-neutral-800">Annoiato</span>
+              </button>
+
+              <button type="button" data-mood="Stressato" onclick="selectMood('Stressato')" class="mood-card wf-pressable bg-white border border-neutral-300 rounded-2xl py-3.5 px-2 flex flex-col items-center justify-center gap-2.5 cursor-pointer">
+                <span class="mood-circle w-10 h-10 rounded-full border border-neutral-400 bg-white block transition-colors"></span>
+                <span class="mood-label text-[11.5px] font-medium text-neutral-800">Stressato</span>
+              </button>
+            </div>
+
+            <p class="text-center text-[11px] text-neutral-500 mt-5">
+              Lorem ipsum dolor sit amet, consectetur adipiscing elit.
+            </p>
+          </div>
+
+          <!-- Continua Button -->
+          <div class="pt-4 pb-2">
+            <button
+              type="button"
+              onclick="submitMood()"
+              class="wf-pressable w-full bg-[#1C1C1C] hover:bg-black text-white text-[13px] font-semibold py-3.5 rounded-xl cursor-pointer text-center"
+            >
+              Continua
+            </button>
+          </div>
+        </div>
+
+        <!-- Home Indicator -->
+        <div class="pb-2 pt-1 flex justify-center shrink-0">
+          <div class="w-32 h-[4px] bg-neutral-900 rounded-full"></div>
+        </div>
+      </section>
+
+      <!-- ==================== SCREEN 3: 09 - Mappa campus ==================== -->
+      <section id="screen-3" class="hidden w-full h-full flex-col justify-between">
+        <!-- Status Bar -->
+        <div class="w-full h-12 px-7 pt-2 flex items-center justify-between shrink-0">
+          <span class="text-[13px] font-semibold tracking-tight text-neutral-900">9:41</span>
+          <div class="w-[108px] h-[27px] bg-[#E5E5E5] rounded-full"></div>
+          <div class="flex items-center">
+            <div class="w-[22px] h-[11px] border border-neutral-800 rounded-[3px] p-[1.5px] flex items-center">
+              <div class="w-full h-full bg-white rounded-[1px]"></div>
+            </div>
+            <div class="w-[1.5px] h-[4px] bg-neutral-800 rounded-r-[1px] ml-[1px]"></div>
+          </div>
+        </div>
+
+        <!-- Main Content -->
+        <div class="flex-1 px-5 pt-2 pb-3 flex flex-col justify-between overflow-y-auto phone-scroll">
+          <div>
+            <!-- Title -->
+            <h1 class="text-[22px] font-bold tracking-tight text-neutral-900 leading-tight">
+              Mappa del campus
+            </h1>
+
+            <!-- Segmented Toggle: Oggi / Settimana -->
+            <div class="mt-3 bg-[#F3F3F3] border border-neutral-200 rounded-xl p-0.5 grid grid-cols-2">
+              <button
+                type="button"
+                id="map-tab-oggi"
+                onclick="setMapPeriod('oggi')"
+                class="py-1.5 text-[12px] font-semibold text-neutral-900 bg-white border border-neutral-300 rounded-[10px] shadow-[0_1px_2px_rgba(0,0,0,0.04)] cursor-pointer transition-all"
+              >
+                Oggi
+              </button>
+              <button
+                type="button"
+                id="map-tab-settimana"
+                onclick="setMapPeriod('settimana')"
+                class="py-1.5 text-[12px] font-medium text-neutral-500 hover:text-neutral-900 rounded-[10px] cursor-pointer transition-all"
+              >
+                Settimana
+              </button>
+            </div>
+
+            <!-- Campus Zones Map Card -->
+            <div class="mt-3 bg-white border border-neutral-300 rounded-2xl p-2.5">
+              <div class="grid grid-cols-2 gap-2">
+                <!-- Left Column -->
+                <div class="flex flex-col gap-2">
+                  <button
+                    type="button"
+                    data-zone="Biblioteca"
+                    onclick="selectZone('Biblioteca')"
+                    class="zone-tile wf-pressable h-[96px] bg-[#8C8C8C] text-white border-2 border-neutral-900 rounded-xl p-2.5 flex flex-col items-start justify-start text-left cursor-pointer"
+                  >
+                    <span class="text-[12px] font-semibold leading-tight">Biblioteca</span>
+                    <span id="score-Biblioteca" class="text-[10.5px] opacity-90 mt-0.5">3,8 / 5</span>
+                  </button>
+
+                  <button
+                    type="button"
+                    data-zone="Aula studio"
+                    onclick="selectZone('Aula studio')"
+                    class="zone-tile wf-pressable h-[80px] bg-[#E2E2E2] text-neutral-900 border border-transparent rounded-xl p-2.5 flex flex-col items-start justify-start text-left cursor-pointer"
+                  >
+                    <span class="text-[12px] font-semibold leading-tight">Aula studio</span>
+                    <span id="score-Aula studio" class="text-[10.5px] text-neutral-700 mt-0.5">2,9 / 5</span>
+                  </button>
+
+                  <button
+                    type="button"
+                    data-zone="Palestra"
+                    onclick="selectZone('Palestra')"
+                    class="zone-tile wf-pressable h-[62px] bg-[#D6D6D6] text-neutral-900 border border-transparent rounded-xl p-2.5 flex flex-col items-start justify-start text-left cursor-pointer"
+                  >
+                    <span class="text-[12px] font-semibold leading-tight">Palestra</span>
+                    <span id="score-Palestra" class="text-[10.5px] text-neutral-700 mt-0.5">3,1 / 5</span>
+                  </button>
+                </div>
+
+                <!-- Right Column -->
+                <div class="flex flex-col gap-2">
+                  <button
+                    type="button"
+                    data-zone="Mensa"
+                    onclick="selectZone('Mensa')"
+                    class="zone-tile wf-pressable h-[68px] bg-[#CECECE] text-neutral-900 border border-transparent rounded-xl p-2.5 flex flex-col items-start justify-start text-left cursor-pointer"
+                  >
+                    <span class="text-[12px] font-semibold leading-tight">Mensa</span>
+                    <span id="score-Mensa" class="text-[10.5px] text-neutral-700 mt-0.5">3,2 / 5</span>
+                  </button>
+
+                  <button
+                    type="button"
+                    data-zone="Giardino"
+                    onclick="selectZone('Giardino')"
+                    class="zone-tile wf-pressable h-[96px] bg-[#A5A5A5] text-neutral-900 border border-transparent rounded-xl p-2.5 flex flex-col items-start justify-start text-left cursor-pointer"
+                  >
+                    <span class="text-[12px] font-semibold leading-tight">Giardino</span>
+                    <span id="score-Giardino" class="text-[10.5px] text-neutral-800 mt-0.5">3,6 / 5</span>
+                  </button>
+
+                  <button
+                    type="button"
+                    data-zone="Cortile"
+                    onclick="selectZone('Cortile')"
+                    class="zone-tile wf-pressable h-[74px] bg-[#EAEAEA] text-neutral-900 border border-transparent rounded-xl p-2.5 flex flex-col items-start justify-start text-left cursor-pointer"
+                  >
+                    <span class="text-[12px] font-semibold leading-tight">Cortile</span>
+                    <span id="score-Cortile" class="text-[10.5px] text-neutral-700 mt-0.5">2,5 / 5</span>
+                  </button>
+                </div>
+              </div>
+            </div>
+
+            <!-- Grayscale Scale Legend -->
+            <div class="mt-2.5 flex items-center justify-between text-[10px] text-neutral-500 px-0.5">
+              <span>Umore basso</span>
+              <div class="flex items-center gap-1">
+                <span class="w-4 h-2.5 rounded-[3px] bg-[#EAEAEA] border border-neutral-300"></span>
+                <span class="w-4 h-2.5 rounded-[3px] bg-[#D4D4D4]"></span>
+                <span class="w-4 h-2.5 rounded-[3px] bg-[#BCBCBC]"></span>
+                <span class="w-4 h-2.5 rounded-[3px] bg-[#A3A3A3]"></span>
+                <span class="w-4 h-2.5 rounded-[3px] bg-[#8C8C8C]"></span>
+              </div>
+              <span>Umore alto</span>
+            </div>
+          </div>
+
+          <!-- Selected Zone Detail Card -->
+          <div class="mt-2.5 bg-[#F4F4F4] border border-neutral-300 rounded-2xl p-3.5">
+            <p class="text-[10.5px] text-neutral-500">
+              Zona selezionata
+            </p>
+            <h2 id="detail-zone-name" class="text-[15px] font-bold text-neutral-900 mt-0.5 leading-snug">
+              Biblioteca
+            </h2>
+            <p id="detail-zone-metric" class="text-[11.5px] font-semibold text-neutral-800 mt-1">
+              Umore medio 3,8 / 5 · 124 check-in
+            </p>
+            <p class="text-[11px] text-neutral-500 leading-[1.35] mt-1">
+              Lorem ipsum dolor sit amet, consectetur adipiscing elit sed do.
+            </p>
+            <button
+              type="button"
+              onclick="selectZone(selectedZone)"
+              class="wf-pressable w-full mt-3 bg-white hover:bg-neutral-50 border border-neutral-900 text-neutral-900 text-[12.5px] font-semibold py-2 rounded-xl cursor-pointer text-center"
+            >
+              Vedi dettaglio zona
+            </button>
+          </div>
+        </div>
+
+        <!-- Bottom Tab Bar + Home Indicator -->
+        <div class="border-t border-neutral-200 bg-white shrink-0">
+          <div class="grid grid-cols-4 px-4 pt-2.5 pb-1">
+            <button
+              type="button"
+              onclick="navigateTo(1)"
+              class="flex flex-col items-center gap-1 cursor-pointer group"
+            >
+              <span class="w-5 h-5 rounded-[5px] border border-neutral-500 group-hover:border-neutral-900 block"></span>
+              <span class="text-[10px] text-neutral-500 group-hover:text-neutral-900">Home</span>
+            </button>
+            <button
+              type="button"
+              onclick="navigateTo(3)"
+              class="flex flex-col items-center gap-1 cursor-pointer"
+            >
+              <span class="w-5 h-5 rounded-full bg-[#1C1C1C] block"></span>
+              <span class="text-[10px] font-semibold text-neutral-900">Mappa</span>
+            </button>
+            <button
+              type="button"
+              class="flex flex-col items-center gap-1 cursor-pointer group"
+              aria-label="Bacheca"
+            >
+              <span class="w-5 h-4 mt-0.5 rounded-full border border-neutral-500 group-hover:border-neutral-900 block"></span>
+              <span class="text-[10px] text-neutral-500 group-hover:text-neutral-900">Bacheca</span>
+            </button>
+            <button
+              type="button"
+              class="flex flex-col items-center gap-1 cursor-pointer group"
+              aria-label="Profilo"
+            >
+              <svg class="w-5 h-5 text-neutral-500 group-hover:text-neutral-900" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                <circle cx="12" cy="8" r="4"></circle>
+                <path d="M5 20c0-3.5 3.1-5.5 7-5.5s7 2 7 5.5"></path>
+              </svg>
+              <span class="text-[10px] text-neutral-500 group-hover:text-neutral-900">Profilo</span>
+            </button>
+          </div>
+          <div class="pb-2 pt-1.5 flex justify-center">
+            <div class="w-32 h-[4px] bg-neutral-900 rounded-full"></div>
+          </div>
+        </div>
+      </section>
+
     </main>
 
-    <!-- Bottom Technical Specifications Footer -->
-    <footer class="bg-white border-t-2 border-black px-4 sm:px-6 py-2 flex flex-wrap items-center justify-between text-[11px] font-mono text-neutral-600 gap-2">
-      <div class="flex items-center gap-3">
-        <span class="flex items-center gap-1.5">
-          <svg class="w-3.5 h-3.5 text-black" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-            <rect width="14" height="20" x="5" y="2" rx="2" ry="2"/>
-            <path d="M12 18h.01"/>
-          </svg>
-          <strong class="text-black">Modello:</strong> iPhone 13 mini
-        </span>
-        <span class="text-neutral-300">|</span>
-        <span>
-          <strong class="text-black">Risoluzione:</strong> 375 × 812 pt
-        </span>
-        <span class="text-neutral-300 hidden md:inline">|</span>
-        <span class="hidden md:inline">
-          <strong class="text-black">Display:</strong> 5.4 pollici OLED
-        </span>
-      </div>
-
-      <!-- Navigation Flow Status -->
-      <div class="flex items-center gap-2 text-neutral-500">
-        <span class="text-black font-bold">Flusso:</span>
-        <span id="footer-tag-1" class="px-1.5 py-0.5 border border-red-600 bg-red-600 text-white font-bold">
-          Pagina 1 [avanti] (Rosso)
-        </span>
-        <span>⇄</span>
-        <span id="footer-tag-2" class="px-1.5 py-0.5 border border-neutral-300 bg-neutral-100">
-          Pagina 2 [indietro]
-        </span>
-      </div>
-    </footer>
-
-    <!-- Pure Vanilla JavaScript - 100% Client Side, Zero Bundlers / TSX -->
+    <!-- Pure Vanilla JavaScript: 100% Static Single-File Implementation -->
     <script>
-      let currentPage = 1;
-      let gridVisible = true;
-      let zoomLevel = 0.9;
+      let currentScreen = 1;
+      let selectedMood = 'Calmo';
+      let selectedZone = 'Biblioteca';
+      let mapPeriod = 'oggi';
+      let checkInCount = 3;
 
-      // Navigate between Page 1 and Page 2
-      function goToPage(page) {
-        currentPage = page;
+      const zoneData = {
+        oggi: {
+          Biblioteca: { score: '3,8 / 5', checkins: 124, bg: 'bg-[#8C8C8C]', text: 'text-white' },
+          Mensa: { score: '3,2 / 5', checkins: 98, bg: 'bg-[#CECECE]', text: 'text-neutral-900' },
+          'Aula studio': { score: '2,9 / 5', checkins: 76, bg: 'bg-[#E2E2E2]', text: 'text-neutral-900' },
+          Giardino: { score: '3,6 / 5', checkins: 112, bg: 'bg-[#A5A5A5]', text: 'text-neutral-900' },
+          Palestra: { score: '3,1 / 5', checkins: 54, bg: 'bg-[#D6D6D6]', text: 'text-neutral-900' },
+          Cortile: { score: '2,5 / 5', checkins: 41, bg: 'bg-[#EAEAEA]', text: 'text-neutral-900' }
+        },
+        settimana: {
+          Biblioteca: { score: '3,9 / 5', checkins: 742, bg: 'bg-[#8C8C8C]', text: 'text-white' },
+          Mensa: { score: '3,4 / 5', checkins: 615, bg: 'bg-[#CECECE]', text: 'text-neutral-900' },
+          'Aula studio': { score: '3,1 / 5', checkins: 488, bg: 'bg-[#E2E2E2]', text: 'text-neutral-900' },
+          Giardino: { score: '3,7 / 5', checkins: 590, bg: 'bg-[#A5A5A5]', text: 'text-neutral-900' },
+          Palestra: { score: '3,3 / 5', checkins: 312, bg: 'bg-[#D6D6D6]', text: 'text-neutral-900' },
+          Cortile: { score: '2,8 / 5', checkins: 245, bg: 'bg-[#EAEAEA]', text: 'text-neutral-900' }
+        }
+      };
 
-        const page1 = document.getElementById('page-1');
-        const page2 = document.getElementById('page-2');
-        const phoneScreen = document.getElementById('phone-screen');
-        const screenGrid = document.getElementById('screen-grid');
-        const statusBar = document.getElementById('status-bar');
-        const screenWatermark = document.getElementById('screen-watermark');
-        const wmScreenLabel = document.getElementById('wm-screen-label');
-        const wmPageLabel = document.getElementById('wm-page-label');
-        const homeIndicator = document.getElementById('home-indicator');
-        const homeLabel = document.getElementById('home-label');
-        const navTab1 = document.getElementById('nav-tab-1');
-        const navTab2 = document.getElementById('nav-tab-2');
-        const footerTag1 = document.getElementById('footer-tag-1');
-        const footerTag2 = document.getElementById('footer-tag-2');
+      function navigateTo(screenNum) {
+        currentScreen = screenNum;
+        for (let i = 1; i <= 3; i++) {
+          const el = document.getElementById('screen-' + i);
+          if (i === screenNum) {
+            el.classList.remove('hidden');
+            el.classList.add('flex');
+          } else {
+            el.classList.add('hidden');
+            el.classList.remove('flex');
+          }
+        }
+      }
 
-        const sigBars = [
-          document.getElementById('sig-1'),
-          document.getElementById('sig-2'),
-          document.getElementById('sig-3'),
-          document.getElementById('sig-4'),
-        ];
-        const batShell = document.getElementById('bat-shell');
-        const batFill = document.getElementById('bat-fill');
-        const batTip = document.getElementById('bat-tip');
+      function selectWeekday(dayIndex) {
+        for (let i = 0; i < 7; i++) {
+          const dot = document.getElementById('day-dot-' + i);
+          const lbl = document.getElementById('day-lbl-' + i);
+          if (i === dayIndex) {
+            dot.className = 'w-8 h-8 rounded-full bg-[#E5E5E5] border-2 border-neutral-900 block transition-all';
+            lbl.className = 'text-[10px] text-neutral-900 font-semibold mt-1.5';
+          } else if (i < 4) {
+            dot.className = 'w-8 h-8 rounded-full bg-[#DCDCDC] border border-neutral-300 block transition-all';
+            lbl.className = 'text-[10px] text-neutral-500 mt-1.5';
+          } else {
+            dot.className = 'w-8 h-8 rounded-full bg-white border border-neutral-300 block transition-all';
+            lbl.className = 'text-[10px] text-neutral-500 mt-1.5';
+          }
+        }
+      }
 
-        if (page === 1) {
-          // Show Page 1 (RED BACKGROUND, button "avanti")
-          page1.classList.remove('hidden');
-          page1.classList.add('flex');
-          page2.classList.add('hidden');
-          page2.classList.remove('flex');
+      function selectMood(mood) {
+        selectedMood = mood;
+        document.querySelectorAll('.mood-card').forEach((card) => {
+          const circle = card.querySelector('.mood-circle');
+          const label = card.querySelector('.mood-label');
+          if (card.dataset.mood === mood) {
+            card.className = 'mood-card wf-pressable bg-white border-2 border-neutral-900 rounded-2xl py-3.5 px-2 flex flex-col items-center justify-center gap-2.5 cursor-pointer';
+            circle.className = 'mood-circle w-10 h-10 rounded-full border border-neutral-900 bg-neutral-100 block transition-colors';
+            label.className = 'mood-label text-[11.5px] font-bold text-neutral-900';
+          } else {
+            card.className = 'mood-card wf-pressable bg-white border border-neutral-300 rounded-2xl py-3.5 px-2 flex flex-col items-center justify-center gap-2.5 cursor-pointer';
+            circle.className = 'mood-circle w-10 h-10 rounded-full border border-neutral-400 bg-white block transition-colors';
+            label.className = 'mood-label text-[11.5px] font-medium text-neutral-800';
+          }
+        });
+      }
 
-          // Phone screen background: Rosso
-          phoneScreen.className = 'w-[375px] h-[812px] bg-red-600 border-2 border-black rounded-[42px] overflow-hidden relative flex flex-col justify-between select-none transition-colors duration-300';
-          screenGrid.className = 'absolute inset-0 bg-screen-grid-red pointer-events-none z-10 opacity-70' + (gridVisible ? '' : ' hidden');
+      function submitMood() {
+        checkInCount += 1;
+        document.getElementById('home-checkin-count').textContent = String(checkInCount);
+        navigateTo(3);
+      }
 
-          // Status bar on red: white text & icons
-          statusBar.className = 'w-full h-11 px-7 pt-2 flex items-center justify-between font-mono text-[11px] font-bold z-20 pointer-events-none text-white transition-colors duration-200';
-          sigBars.forEach(el => el.className = 'w-[2.5px] border bg-white border-white transition-colors ' + el.className.split(' ').find(c => c.startsWith('h-')));
-          batShell.className = 'w-5 h-2.5 border-[1.5px] border-white rounded-[3px] p-[1px] flex items-center transition-colors';
-          batFill.className = 'w-3 h-1.5 bg-white rounded-[1px] transition-colors';
-          batTip.className = 'w-[1.5px] h-1 bg-white rounded-r-[1px] transition-colors';
+      function setMapPeriod(period) {
+        mapPeriod = period;
+        const tabOggi = document.getElementById('map-tab-oggi');
+        const tabSettimana = document.getElementById('map-tab-settimana');
 
-          // Watermark on red
-          screenWatermark.className = 'px-6 pt-1 flex items-center justify-between font-mono text-[9px] select-none uppercase tracking-wider z-20 pointer-events-none text-white/80 transition-colors duration-200';
-          wmScreenLabel.textContent = 'View: Screen_1';
-          wmPageLabel.textContent = 'Pagina 1 (Rosso)';
-
-          // Home bar on red: white
-          homeIndicator.className = 'w-32 h-1 bg-white rounded-full transition-colors duration-200';
-          homeLabel.className = 'text-[8px] font-mono text-white/80 mt-1 select-none transition-colors duration-200';
-
-          // Navigation tabs in header
-          navTab1.className = 'px-2.5 py-1 text-xs font-mono font-bold uppercase transition-all bg-red-600 text-white shadow-[2px_2px_0_0_#000000] cursor-pointer';
-          navTab2.className = 'px-2.5 py-1 text-xs font-mono font-bold uppercase transition-all text-neutral-700 hover:bg-neutral-200 cursor-pointer';
-
-          // Footer status
-          footerTag1.className = 'px-1.5 py-0.5 border border-red-600 bg-red-600 text-white font-bold';
-          footerTag2.className = 'px-1.5 py-0.5 border border-neutral-300 bg-neutral-100';
+        if (period === 'oggi') {
+          tabOggi.className = 'py-1.5 text-[12px] font-semibold text-neutral-900 bg-white border border-neutral-300 rounded-[10px] shadow-[0_1px_2px_rgba(0,0,0,0.04)] cursor-pointer transition-all';
+          tabSettimana.className = 'py-1.5 text-[12px] font-medium text-neutral-500 hover:text-neutral-900 rounded-[10px] cursor-pointer transition-all';
         } else {
-          // Show Page 2 (WHITE BACKGROUND, button "indietro")
-          page1.classList.add('hidden');
-          page1.classList.remove('flex');
-          page2.classList.remove('hidden');
-          page2.classList.add('flex');
-
-          // Phone screen background: Bianco
-          phoneScreen.className = 'w-[375px] h-[812px] bg-white border-2 border-black rounded-[42px] overflow-hidden relative flex flex-col justify-between select-none transition-colors duration-300';
-          screenGrid.className = 'absolute inset-0 bg-screen-grid pointer-events-none z-10 opacity-70' + (gridVisible ? '' : ' hidden');
-
-          // Status bar on white: black text & icons
-          statusBar.className = 'w-full h-11 px-7 pt-2 flex items-center justify-between font-mono text-[11px] font-bold z-20 pointer-events-none text-black transition-colors duration-200';
-          sigBars.forEach(el => el.className = 'w-[2.5px] border bg-black border-black transition-colors ' + el.className.split(' ').find(c => c.startsWith('h-')));
-          batShell.className = 'w-5 h-2.5 border-[1.5px] border-black rounded-[3px] p-[1px] flex items-center transition-colors';
-          batFill.className = 'w-3 h-1.5 bg-black rounded-[1px] transition-colors';
-          batTip.className = 'w-[1.5px] h-1 bg-black rounded-r-[1px] transition-colors';
-
-          // Watermark on white
-          screenWatermark.className = 'px-6 pt-1 flex items-center justify-between font-mono text-[9px] select-none uppercase tracking-wider z-20 pointer-events-none text-neutral-400 transition-colors duration-200';
-          wmScreenLabel.textContent = 'View: Screen_2';
-          wmPageLabel.textContent = 'Pagina 2 (Bianco)';
-
-          // Home bar on white: black
-          homeIndicator.className = 'w-32 h-1 bg-black rounded-full transition-colors duration-200';
-          homeLabel.className = 'text-[8px] font-mono text-neutral-400 mt-1 select-none transition-colors duration-200';
-
-          // Navigation tabs in header
-          navTab1.className = 'px-2.5 py-1 text-xs font-mono font-bold uppercase transition-all text-neutral-700 hover:bg-neutral-200 cursor-pointer';
-          navTab2.className = 'px-2.5 py-1 text-xs font-mono font-bold uppercase transition-all bg-black text-white shadow-[2px_2px_0_0_#888888] cursor-pointer';
-
-          // Footer status
-          footerTag1.className = 'px-1.5 py-0.5 border border-neutral-300 bg-neutral-100';
-          footerTag2.className = 'px-1.5 py-0.5 border border-black bg-black text-white font-bold';
+          tabOggi.className = 'py-1.5 text-[12px] font-medium text-neutral-500 hover:text-neutral-900 rounded-[10px] cursor-pointer transition-all';
+          tabSettimana.className = 'py-1.5 text-[12px] font-semibold text-neutral-900 bg-white border border-neutral-300 rounded-[10px] shadow-[0_1px_2px_rgba(0,0,0,0.04)] cursor-pointer transition-all';
         }
+
+        const dataSet = zoneData[mapPeriod];
+        Object.keys(dataSet).forEach((z) => {
+          const scoreEl = document.getElementById('score-' + z);
+          if (scoreEl) {
+            scoreEl.textContent = dataSet[z].score;
+          }
+        });
+
+        selectZone(selectedZone);
       }
 
-      // Grid overlay toggle
-      function toggleGrid() {
-        gridVisible = !gridVisible;
-        const screenGrid = document.getElementById('screen-grid');
-        const gridBtn = document.getElementById('toggle-grid-btn');
-        if (gridVisible) {
-          screenGrid.classList.remove('hidden');
-          gridBtn.className = 'p-1.5 sm:px-2.5 sm:py-1 border-2 border-black flex items-center gap-1.5 text-xs font-mono font-bold cursor-pointer transition-all bg-black text-white shadow-[2px_2px_0_0_#555555]';
-        } else {
-          screenGrid.classList.add('hidden');
-          gridBtn.className = 'p-1.5 sm:px-2.5 sm:py-1 border-2 border-black flex items-center gap-1.5 text-xs font-mono font-bold cursor-pointer transition-all bg-white text-black hover:bg-neutral-100';
-        }
+      function selectZone(zoneName) {
+        selectedZone = zoneName;
+        const dataSet = zoneData[mapPeriod];
+        const info = dataSet[zoneName];
+
+        document.querySelectorAll('.zone-tile').forEach((tile) => {
+          const z = tile.dataset.zone;
+          const zInfo = dataSet[z];
+          const heightClass = Array.from(tile.classList).find((c) => c.startsWith('h-['));
+          const borderClass = z === zoneName ? 'border-2 border-neutral-900' : 'border border-transparent';
+          tile.className = `zone-tile wf-pressable ${heightClass} ${zInfo.bg} ${zInfo.text} ${borderClass} rounded-xl p-2.5 flex flex-col items-start justify-start text-left cursor-pointer`;
+        });
+
+        document.getElementById('detail-zone-name').textContent = zoneName;
+        document.getElementById('detail-zone-metric').textContent = `Umore medio ${info.score} · ${info.checkins} check-in`;
       }
-
-      // Zoom adjustment
-      function setZoom(val) {
-        zoomLevel = Math.max(0.5, Math.min(1.2, parseFloat(val.toFixed(2))));
-        document.getElementById('device-scaler').style.transform = 'scale(' + zoomLevel + ')';
-        document.getElementById('zoom-label').textContent = Math.round(zoomLevel * 100) + '%';
-      }
-
-      function adjustZoom(delta) {
-        setZoom(zoomLevel + delta);
-      }
-
-      // Auto-fit on resize
-      function autoFit() {
-        const availableH = window.innerHeight - 150;
-        const availableW = window.innerWidth - 40;
-        const scaleH = availableH / 880;
-        const scaleW = availableW / 430;
-        const optimal = Math.max(0.55, Math.min(1, Math.min(scaleH, scaleW)));
-        setZoom(optimal);
-      }
-
-      // Keyboard navigation
-      window.addEventListener('keydown', (e) => {
-        if (e.key === 'ArrowRight' && currentPage === 1) {
-          goToPage(2);
-        } else if (e.key === 'ArrowLeft' && currentPage === 2) {
-          goToPage(1);
-        }
-      });
-
-      window.addEventListener('resize', autoFit);
-      window.addEventListener('DOMContentLoaded', () => {
-        autoFit();
-        goToPage(1);
-      });
     </script>
   </body>
 </html>
